@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Diapositiva 4.1 - Variables de la Tabla Consolidada</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.2.0/css/all.min.css" rel="stylesheet">
+<style>
+:root {
+  --bg-gradient: linear-gradient(135deg, #F8F9FA 0%, #F1F3F5 100%);
+  --accent-emerald: #1E4D4F;
+  --accent-emerald-soft: rgba(30, 77, 79, 0.08);
+  --accent-gold: #D4AF37;
+  --card-bg: #FFFFFF;
+  --text-primary: #1F2937;
+  --text-secondary: #4B5563;
+  --border-color: #E5E7EB;
+  --shadow-card: 0 12px 30px -5px rgba(0, 0, 0, 0.06), 0 8px 12px -6px rgba(0, 0, 0, 0.02);
+  --font-display: 'Montserrat', sans-serif;
+  --font-body: 'Inter', sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1280px; height: 720px; overflow: hidden; background: var(--bg-gradient); font-family: var(--font-body); }
+
+.slide-canvas {
+  width: 1280px;
+  height: 720px;
+  display: flex;
+  flex-direction: column;
+  padding: 40px 60px 40px;
+  justify-content: space-between;
+}
+
+/* Header */
+.header-container {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  border-left: 6px solid var(--accent-emerald);
+  padding-left: 22px;
+  flex-shrink: 0;
+}
+.header-meta {
+  font-size: 13.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: var(--accent-gold);
+}
+.header-main-title {
+  font-family: var(--font-display);
+  font-size: 34px;
+  font-weight: 900;
+  color: var(--accent-emerald);
+  line-height: 1.15;
+}
+
+/* Table Container Full Width & Height */
+.table-wrapper {
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+  margin-top: 18px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+table {
+  width: 100%;
+  height: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+th {
+  background: var(--accent-emerald);
+  color: #FFFFFF;
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 800;
+  padding: 16px 20px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+td {
+  padding: 14px 20px;
+  font-size: 14.5px;
+  color: var(--text-primary);
+  border-bottom: 1px solid #F3F4F6;
+  line-height: 1.5;
+}
+
+tr:last-child td {
+  border-bottom: none;
+}
+
+tr:nth-child(even) {
+  background: #F9FAFB;
+}
+
+.var-code {
+  font-family: 'Courier New', Courier, monospace;
+  font-weight: 800;
+  color: var(--accent-emerald);
+  background: rgba(30, 77, 79, 0.07);
+  padding: 3px 8px;
+  border-radius: 5px;
+  font-size: 13.5px;
+  display: inline-block;
+  margin-right: 6px;
+  margin-bottom: 4px;
+}
+
+.target-badge {
+  background: rgba(212, 175, 55, 0.18);
+  color: #856404;
+  border: 1px solid var(--accent-gold);
+  font-weight: 800;
+}
+</style>
+</head>
+<body>
+
+<div class="slide-canvas">
+  <!-- Header -->
+  <div class="header-container">
+    <span class="header-meta">ICTLE 2026 • SÃO PAULO (CONTINUIDAD)</span>
+    <h1 class="header-main">Variables Reales de la Tabla Consolidada</h1>
+  </div>
+
+  <!-- Vista Detallada de la Tabla Unificada Llenando 100% de Pantalla -->
+  <div class="table-wrapper">
+    <table>
+      <thead>
+        <tr>
+          <th style="width: 25%;">Dimensión</th>
+          <th style="width: 45%;">Variables Resultantes en la Tabla Unida</th>
+          <th style="width: 30%;">Significado en el Modelo</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Identificación y Curso</strong></td>
+          <td>
+            <span class="var-code">id_student</span>
+            <span class="var-code">code_module</span>
+            <span class="var-code">code_presentation</span>
+          </td>
+          <td>Identificadores del alumno y de la cohorte académica.</td>
+        </tr>
+        <tr>
+          <td><strong>Actividad en Aula (VLE)</strong></td>
+          <td>
+            <span class="var-code">total_clicks</span>
+            <span class="var-code">active_days</span>
+            <span class="var-code">max_inactive_gap</span>
+            <span class="var-code">early_ratio</span>
+            <span class="var-code">mid_ratio</span>
+          </td>
+          <td>Volumen de interacción, días continuos y pausas de acceso.</td>
+        </tr>
+        <tr>
+          <td><strong>Rendimiento Académico</strong></td>
+          <td>
+            <span class="var-code">avg_weighted_score</span>
+            <span class="var-code">last_assessment_score</span>
+            <span class="var-code">num_evaluaciones</span>
+            <span class="var-code">studied_credits</span>
+            <span class="var-code">num_of_prev_attempts</span>
+          </td>
+          <td>Notas acumuladas ponderadas por tarea y créditos.</td>
+        </tr>
+        <tr>
+          <td><strong>Comparativas de Grupo</strong></td>
+          <td>
+            <span class="var-code">peer_avg_clicks</span>
+            <span class="var-code">peer_avg_score</span>
+            <span class="var-code">below_avg_clicks</span>
+            <span class="var-code">below_avg_score</span>
+          </td>
+          <td>Diferencia de rendimiento respecto al promedio del grupo.</td>
+        </tr>
+        <tr>
+          <td><strong>Perfil y Variable Objetivo</strong></td>
+          <td>
+            <span class="var-code">highest_education</span>
+            <span class="var-code">imd_band</span>
+            <span class="var-code">age_band</span>
+            <span class="var-code target-badge">target</span>
+          </td>
+          <td>Perfil del estudiante y resultado final (0: Riesgo / 1: Éxito).</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+</body>
+</html>

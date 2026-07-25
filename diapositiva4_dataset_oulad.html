@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Diapositiva 4 - Fuente de Datos: Dataset OULAD</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.2.0/css/all.min.css" rel="stylesheet">
+<style>
+:root {
+  --bg-gradient: linear-gradient(135deg, #F8F9FA 0%, #F1F3F5 100%);
+  --accent-emerald: #1E4D4F;
+  --accent-emerald-soft: rgba(30, 77, 79, 0.08);
+  --accent-gold: #D4AF37;
+  --card-bg: #FFFFFF;
+  --text-primary: #1F2937;
+  --text-secondary: #4B5563;
+  --border-color: #E5E7EB;
+  --shadow-card: 0 12px 30px -5px rgba(0, 0, 0, 0.06), 0 8px 12px -6px rgba(0, 0, 0, 0.02);
+  --font-display: 'Montserrat', sans-serif;
+  --font-body: 'Inter', sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1280px; height: 720px; overflow: hidden; background: var(--bg-gradient); font-family: var(--font-body); }
+
+.slide-canvas {
+  width: 1280px;
+  height: 720px;
+  display: flex;
+  flex-direction: column;
+  padding: 44px 60px 44px;
+  justify-content: space-between;
+}
+
+/* Header Ampliado */
+.header-container {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  border-left: 6px solid var(--accent-emerald);
+  padding-left: 22px;
+  flex-shrink: 0;
+}
+.header-meta {
+  font-size: 13.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: var(--accent-gold);
+}
+.header-main-title {
+  font-family: var(--font-display);
+  font-size: 36px;
+  font-weight: 900;
+  color: var(--accent-emerald);
+  line-height: 1.15;
+}
+
+/* Layout Principal de 3 Columnas Llenando 100% de la Pantalla */
+.main-grid {
+  display: grid;
+  grid-template-columns: 0.95fr 1.35fr 0.85fr;
+  gap: 24px;
+  margin-top: 22px;
+  flex: 1;
+  align-items: stretch;
+}
+
+/* Columna 1: Cifras Principales */
+.stats-column {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  justify-content: space-between;
+}
+
+.stat-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  padding: 24px 26px;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+}
+
+.stat-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 5px;
+  height: 100%;
+  background: var(--accent-emerald);
+}
+
+.stat-icon-box {
+  width: 60px;
+  height: 60px;
+  border-radius: 14px;
+  background: var(--accent-emerald-soft);
+  color: var(--accent-emerald);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 26px;
+  flex-shrink: 0;
+}
+
+.stat-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.stat-number {
+  font-family: var(--font-display);
+  font-size: 32px;
+  font-weight: 900;
+  color: var(--accent-emerald);
+  line-height: 1.1;
+}
+
+.stat-label {
+  font-size: 14.5px;
+  color: var(--text-secondary);
+  font-weight: 600;
+  margin-top: 3px;
+}
+
+/* Columna 2: Las 7 Tablas Reales Maximizadas Llenando 100% de la Tarjeta */
+.structure-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  padding: 24px 26px;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+  overflow: hidden;
+  height: 100%;
+}
+
+.structure-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 5px;
+  background: var(--accent-emerald);
+}
+
+.card-title-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  border-bottom: 1px solid #F3F4F6;
+  padding-bottom: 10px;
+  margin-bottom: 10px;
+  flex-shrink: 0;
+}
+
+.card-title-row i {
+  font-size: 22px;
+  color: var(--accent-emerald);
+}
+
+.card-title-row h3 {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--accent-emerald);
+}
+
+/* Contenedor de las 7 Tablas Estirándose al 100% del Alto */
+.tables-list-container {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 10px;
+  flex: 1;
+  justify-content: space-between;
+}
+
+.table-item-row {
+  background: #F9FAFB;
+  border: 1px solid #E5E7EB;
+  border-left: 4px solid var(--accent-emerald);
+  border-radius: 8px;
+  padding: 10px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex: 1;
+}
+
+.table-code-name {
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--accent-emerald);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.table-code-name i {
+  color: var(--accent-gold);
+  font-size: 14px;
+}
+
+.table-desc-text {
+  font-size: 13.5px;
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.process-note {
+  background: rgba(30, 77, 79, 0.06);
+  border-left: 4px solid var(--accent-gold);
+  border-radius: 10px;
+  padding: 12px 16px;
+  font-size: 13.5px;
+  color: var(--accent-emerald);
+  line-height: 1.45;
+  font-weight: 500;
+  flex-shrink: 0;
+}
+
+/* Columna 3: Binarización */
+.binarization-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  padding: 26px 22px;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+  overflow: hidden;
+}
+
+.binarization-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 5px;
+  background: var(--accent-emerald);
+}
+
+.bin-block {
+  border: 1px dashed var(--border-color);
+  border-radius: 12px;
+  padding: 14px;
+  background: #FAFAFA;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  text-align: center;
+}
+
+.bin-label {
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.bin-label.success { color: #2E7D32; }
+.bin-label.fail { color: #C62828; }
+
+.bin-pill {
+  background: #FFF;
+  border: 1px solid #E5E7EB;
+  padding: 7px;
+  border-radius: 6px;
+  font-size: 13.5px;
+  color: var(--text-secondary);
+  font-weight: 600;
+}
+
+.bin-arrow {
+  text-align: center;
+  color: var(--text-secondary);
+  font-size: 14px;
+  margin: 2px 0;
+}
+
+.bin-result {
+  color: #FFF;
+  font-family: var(--font-display);
+  font-size: 15.5px;
+  font-weight: 800;
+  padding: 10px;
+  border-radius: 8px;
+  text-align: center;
+}
+
+.bin-result.success-bg { background: #2E7D32; }
+.bin-result.fail-bg { background: #C62828; }
+</style>
+</head>
+<body>
+
+<div class="slide-canvas">
+  <!-- Header -->
+  <div class="header-container">
+    <span class="header-meta">ICTLE 2026 • SÃO PAULO</span>
+    <h1 class="header-main">Fuente de Datos: Dataset OULAD</h1>
+  </div>
+
+  <!-- Layout Principal de 3 Columnas Llenando 100% de la Pantalla -->
+  <div class="main-grid">
+    
+    <!-- Columna 1: Cifras Principales -->
+    <div class="stats-column">
+      <div class="stat-card">
+        <div class="stat-icon-box"><i class="fas fa-id-card"></i></div>
+        <div class="stat-info">
+          <span class="stat-number">32,593</span>
+          <span class="stat-label">Matrículas Totales</span>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-icon-box"><i class="fas fa-user-graduate"></i></div>
+        <div class="stat-info">
+          <span class="stat-number">28,785</span>
+          <span class="stat-label">Estudiantes Únicos</span>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-icon-box"><i class="fas fa-mouse-pointer"></i></div>
+        <div class="stat-info">
+          <span class="stat-number">10.6M</span>
+          <span class="stat-label">Interacciones VLE</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Columna 2: Las 7 Tablas Reales Maximizadas Llenando 100% de la Pantalla -->
+    <div class="structure-card">
+      <div class="card-title-row">
+        <i class="fas fa-database"></i>
+        <h3>Las 7 Tablas Relacionales</h3>
+      </div>
+
+      <div class="tables-list-container">
+        <div class="table-item-row">
+          <span class="table-code-name"><i class="fas fa-table"></i> studentInfo</span>
+          <span class="table-desc-text">Demografía y nivel de estudios</span>
+        </div>
+
+        <div class="table-item-row">
+          <span class="table-code-name"><i class="fas fa-table"></i> studentVle</span>
+          <span class="table-desc-text">Clics diarios en aula virtual</span>
+        </div>
+
+        <div class="table-item-row">
+          <span class="table-code-name"><i class="fas fa-table"></i> assessments</span>
+          <span class="table-desc-text">Fechas y ponderación de exámenes</span>
+        </div>
+
+        <div class="table-item-row">
+          <span class="table-code-name"><i class="fas fa-table"></i> studentAssessment</span>
+          <span class="table-desc-text">Notas obtenidas por tarea</span>
+        </div>
+
+        <div class="table-item-row">
+          <span class="table-code-name"><i class="fas fa-table"></i> studentRegistration</span>
+          <span class="table-desc-text">Inscripciones y fechas de retiro</span>
+        </div>
+
+        <div class="table-item-row">
+          <span class="table-code-name"><i class="fas fa-table"></i> courses</span>
+          <span class="table-desc-text">Duración y módulos académicos</span>
+        </div>
+
+        <div class="table-item-row">
+          <span class="table-code-name"><i class="fas fa-table"></i> vle</span>
+          <span class="table-desc-text">Recursos y material del campus</span>
+        </div>
+      </div>
+
+      <div class="process-note">
+        <strong>Procesamiento:</strong> Integración de estas 7 tablas en <strong>25,745 registros unificados</strong> listos para el modelado.
+      </div>
+    </div>
+
+    <!-- Columna 3: Binarización Objetivo -->
+    <div class="binarization-card">
+      <div class="card-title-row">
+        <i class="fas fa-star"></i>
+        <h3>Binarización</h3>
+      </div>
+
+      <!-- Éxito -->
+      <div class="bin-block">
+        <span class="bin-label success">Original</span>
+        <div class="bin-pill">Pass</div>
+        <div class="bin-pill">Distinction</div>
+        <div class="bin-arrow"><i class="fas fa-arrow-down"></i></div>
+        <div class="bin-result success-bg">Éxito (1)</div>
+      </div>
+
+      <!-- No Éxito -->
+      <div class="bin-block">
+        <span class="bin-label fail">Original</span>
+        <div class="bin-pill">Fail</div>
+        <div class="bin-pill">Withdrawn</div>
+        <div class="bin-arrow"><i class="fas fa-arrow-down"></i></div>
+        <div class="bin-result fail-bg">No Éxito (0)</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+</body>
+</html>

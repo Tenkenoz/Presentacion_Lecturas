@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Diapositiva 6.1 - Ingeniería de Características y Semanas</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.2.0/css/all.min.css" rel="stylesheet">
+<style>
+:root {
+  --bg-gradient: linear-gradient(135deg, #F8F9FA 0%, #F1F3F5 100%);
+  --accent-emerald: #1E4D4F;
+  --accent-emerald-soft: rgba(30, 77, 79, 0.08);
+  --accent-gold: #D4AF37;
+  --card-bg: #FFFFFF;
+  --text-primary: #1F2937;
+  --text-secondary: #4B5563;
+  --border-color: #E5E7EB;
+  --shadow-card: 0 12px 30px -5px rgba(0, 0, 0, 0.06), 0 8px 12px -6px rgba(0, 0, 0, 0.02);
+  --font-display: 'Montserrat', sans-serif;
+  --font-body: 'Inter', sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1280px; height: 720px; overflow: hidden; background: var(--bg-gradient); font-family: var(--font-body); }
+
+.slide-canvas {
+  width: 1280px;
+  height: 720px;
+  display: flex;
+  flex-direction: column;
+  padding: 44px 60px 40px;
+  justify-content: space-between;
+}
+
+/* Header Ampliado */
+.header-container {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  border-left: 6px solid var(--accent-emerald);
+  padding-left: 22px;
+  flex-shrink: 0;
+}
+.header-meta {
+  font-size: 13.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: var(--accent-gold);
+}
+.header-main-title {
+  font-family: var(--font-display);
+  font-size: 35px;
+  font-weight: 900;
+  color: var(--accent-emerald);
+  line-height: 1.15;
+}
+
+/* Subtítulo Introductorio */
+.pp-explain-banner {
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-left: 5px solid var(--accent-gold);
+  border-radius: 12px;
+  padding: 14px 22px;
+  font-size: 15px;
+  color: var(--text-secondary);
+  line-height: 1.45;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+  margin-top: 12px;
+  flex-shrink: 0;
+}
+
+.pp-explain-banner strong {
+  color: var(--accent-emerald);
+}
+
+/* Layout 2 Columnas */
+.grid-2col {
+  display: grid;
+  grid-template-columns: 1.1fr 1.3fr;
+  gap: 26px;
+  margin-top: 18px;
+  flex: 1;
+  align-items: stretch;
+}
+
+.section-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  padding: 26px 28px;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+  overflow: hidden;
+}
+
+.section-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 5px;
+  background: var(--accent-emerald);
+}
+
+.card-head-title {
+  font-family: var(--font-display);
+  font-size: 21px;
+  font-weight: 800;
+  color: var(--accent-emerald);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-bottom: 1px solid #F3F4F6;
+  padding-bottom: 12px;
+  margin-bottom: 14px;
+}
+
+.weeks-explain-box {
+  background: #F9FAFB;
+  border: 1px solid #E5E7EB;
+  border-left: 5px solid var(--accent-gold);
+  border-radius: 12px;
+  padding: 16px 18px;
+  margin-bottom: 14px;
+}
+
+.weeks-explain-title {
+  font-family: var(--font-display);
+  font-size: 17px;
+  font-weight: 800;
+  color: var(--accent-emerald);
+  margin-bottom: 6px;
+}
+
+.weeks-explain-p {
+  font-size: 14px;
+  color: var(--text-secondary);
+  line-height: 1.45;
+  font-weight: 500;
+}
+
+.timeline-cards {
+  display: flex;
+  gap: 10px;
+}
+
+.time-card-step {
+  background: #FFFFFF;
+  border: 1px solid #E5E7EB;
+  border-radius: 10px;
+  padding: 12px 10px;
+  flex: 1;
+  text-align: center;
+}
+
+.time-card-step h4 {
+  font-family: var(--font-display);
+  font-size: 17px;
+  font-weight: 900;
+  color: var(--accent-emerald);
+}
+
+.time-card-step p {
+  font-size: 12px;
+  color: var(--text-secondary);
+  margin-top: 4px;
+  font-weight: 600;
+}
+
+.feature-box-item {
+  background: #F9FAFB;
+  border: 1px solid #E5E7EB;
+  border-left: 4px solid var(--accent-emerald);
+  border-radius: 10px;
+  padding: 14px 16px;
+  margin-bottom: 12px;
+}
+
+.feature-box-item strong {
+  color: var(--accent-emerald);
+  font-size: 15.5px;
+  display: block;
+  margin-bottom: 4px;
+}
+
+.feature-box-desc {
+  font-size: 14px;
+  color: var(--text-secondary);
+  line-height: 1.45;
+  font-weight: 500;
+}
+
+.footer-nav-banner {
+  background: var(--accent-emerald);
+  color: #FFFFFF;
+  border-radius: 14px;
+  padding: 16px 26px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 20px;
+  box-shadow: 0 4px 14px rgba(30, 77, 79, 0.2);
+  flex-shrink: 0;
+}
+</style>
+</head>
+<body>
+
+<div class="slide-canvas">
+  <!-- Header -->
+  <div class="header-container">
+    <span class="header-meta">ICTLE 2026 • PARTE 2 DE 3</span>
+    <h1 class="header-main">Ingeniería de Características y Ventanas Temporales</h1>
+  </div>
+
+  <!-- Subtítulo Introductorio -->
+  <div class="pp-explain-banner">
+    <strong>Propósito del Preprocesamiento:</strong> Transforma millones de registros diarios sueltos en variables consolidadas que capturan el comportamiento digital y académico del estudiante.
+  </div>
+
+  <!-- Layout Principal -->
+  <div class="grid-2col">
+    
+    <!-- Columna 1: Por qué cortamos en Semanas -->
+    <div class="section-card">
+      <div>
+        <div class="card-head-title">
+          <i class="fas fa-clock"></i>
+          <h3>¿Por qué Cortamos en Semanas (4, 8 y 12)?</h3>
+        </div>
+
+        <div class="weeks-explain-box">
+          <div class="weeks-explain-title">Hitos Clave del Semestre</div>
+          <p class="weeks-explain-p">
+            Cada corte coincide con <strong>eventos cruciales del curso</strong> (primeros accesos, exámenes parciales y entregas finales). Evaluamos al estudiante paso a paso sin adivinar el futuro.
+          </p>
+        </div>
+
+        <div class="timeline-cards">
+          <div class="time-card-step">
+            <h4>Semana 4</h4>
+            <p>Primeros accesos e interacciones iniciales</p>
+          </div>
+          <div class="time-card-step">
+            <h4>Semana 8</h4>
+            <p>Primeras evaluaciones parciales</p>
+          </div>
+          <div class="time-card-step">
+            <h4>Semana 12</h4>
+            <p>Entregas de cierre y proyectos avanzados</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Columna 2: Explicaciones Claras y Precisas -->
+    <div class="section-card">
+      <div>
+        <div class="card-head-title">
+          <i class="fas fa-calculator"></i>
+          <h3>Variables Predictivas Creadas</h3>
+        </div>
+
+        <div class="feature-box-item">
+          <strong>1. Volumen de Interacción (total_clicks)</strong>
+          <div class="feature-box-desc">Suma acumulada de todos los clics realizados por el estudiante en el campus virtual hasta el día de corte.</div>
+        </div>
+
+        <div class="feature-box-item">
+          <strong>2. Nota Ponderada Real (weighted_score)</strong>
+          <div class="feature-box-desc">Calificación acumulada calculada según el peso oficial de cada examen entregado.</div>
+        </div>
+
+        <div class="feature-box-item">
+          <strong>3. Comparativa con Pares (peer_avg_clicks)</strong>
+          <div class="feature-box-desc">Calcula el nivel de actividad del alumno frente al promedio de su cohorte para detectar si se está quedando atrás.</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Banner Navegación -->
+  <div class="footer-nav-banner">
+    <span style="font-size:13.5px;opacity:0.9;">⇤ Anterior: 6.0 Limpieza y Fugas</span>
+    <span style="font-size:14.5px;font-weight:700;">Parte 2: Ventanas Temporales</span>
+    <span style="font-size:13.5px;opacity:0.9;">Siguiente: 6.2 Codificación y SMOTE ➔</span>
+  </div>
+</div>
+
+</body>
+</html>

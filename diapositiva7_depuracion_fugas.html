@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Diapositiva 6 - Depuración y Fugas de Información</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.2.0/css/all.min.css" rel="stylesheet">
+<style>
+:root {
+  --bg-gradient: linear-gradient(135deg, #F8F9FA 0%, #F1F3F5 100%);
+  --accent-emerald: #1E4D4F;
+  --accent-emerald-soft: rgba(30, 77, 79, 0.08);
+  --accent-gold: #D4AF37;
+  --card-bg: #FFFFFF;
+  --text-primary: #1F2937;
+  --text-secondary: #4B5563;
+  --border-color: #E5E7EB;
+  --shadow-card: 0 12px 30px -5px rgba(0, 0, 0, 0.06), 0 8px 12px -6px rgba(0, 0, 0, 0.02);
+  --font-display: 'Montserrat', sans-serif;
+  --font-body: 'Inter', sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1280px; height: 720px; overflow: hidden; background: var(--bg-gradient); font-family: var(--font-body); }
+
+.slide-canvas {
+  width: 1280px;
+  height: 720px;
+  display: flex;
+  flex-direction: column;
+  padding: 44px 60px 40px;
+  justify-content: space-between;
+}
+
+/* Header Ampliado */
+.header-container {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  border-left: 6px solid var(--accent-emerald);
+  padding-left: 22px;
+  flex-shrink: 0;
+}
+.header-meta {
+  font-size: 13.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: var(--accent-gold);
+}
+.header-main-title {
+  font-family: var(--font-display);
+  font-size: 36px;
+  font-weight: 900;
+  color: var(--accent-emerald);
+  line-height: 1.15;
+}
+
+/* Layout Principal de 2 Columnas Llenando 100% de la Pantalla */
+.grid-2col {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 26px;
+  margin-top: 22px;
+  flex: 1;
+  align-items: stretch;
+}
+
+.section-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  padding: 30px 30px;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+  overflow: hidden;
+}
+
+.section-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 5px;
+  background: var(--accent-emerald);
+}
+
+.card-head-title {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--accent-emerald);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-bottom: 1px solid #F3F4F6;
+  padding-bottom: 16px;
+  margin-bottom: 20px;
+}
+
+.null-items-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  flex: 1;
+  justify-content: space-around;
+}
+
+.null-item {
+  background: #F9FAFB;
+  border: 1px solid #E5E7EB;
+  border-left: 5px solid var(--accent-gold);
+  border-radius: 12px;
+  padding: 16px 20px;
+}
+
+.null-var-name {
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 15.5px;
+  font-weight: 800;
+  color: var(--accent-emerald);
+}
+
+.null-reason {
+  font-size: 15px;
+  color: var(--text-primary);
+  margin-top: 6px;
+  line-height: 1.4;
+  font-weight: 500;
+}
+
+.leakage-warning-box {
+  background: #FFEBEE;
+  border: 1px solid #FFCDD2;
+  border-left: 6px solid #C62828;
+  border-radius: 14px;
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.leakage-title {
+  font-family: var(--font-display);
+  font-size: 19px;
+  font-weight: 800;
+  color: #C62828;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.leakage-desc {
+  font-size: 15.5px;
+  color: #B71C1C;
+  line-height: 1.5;
+  font-weight: 500;
+}
+
+.footer-nav-banner {
+  background: var(--accent-emerald);
+  color: #FFFFFF;
+  border-radius: 14px;
+  padding: 16px 26px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 20px;
+  box-shadow: 0 4px 14px rgba(30, 77, 79, 0.2);
+  flex-shrink: 0;
+}
+</style>
+</head>
+<body>
+
+<div class="slide-canvas">
+  <!-- Header -->
+  <div class="header-container">
+    <span class="header-meta">ICTLE 2026 • PARTE 1 DE 3</span>
+    <h1 class="header-main">Depuración de Nulos y Control de Fugas</h1>
+  </div>
+
+  <!-- Layout Principal de 2 Columnas -->
+  <div class="grid-2col">
+    
+    <!-- Columna 1: Limpieza de Nulos Simplicada -->
+    <div class="section-card">
+      <div>
+        <div class="card-head-title">
+          <i class="fas fa-broom"></i>
+          <h3>Tratamiento de Datos Faltantes</h3>
+        </div>
+
+        <div class="null-items-list">
+          <div class="null-item">
+            <span class="null-var-name">imd_band (Socioeconomía)</span>
+            <div class="null-reason">Imputado por la moda de la región.</div>
+          </div>
+
+          <div class="null-item">
+            <span class="null-var-name">date_unregistration (Bajas)</span>
+            <div class="null-reason">No es falta de dato: indica que el alumno permaneció activo.</div>
+          </div>
+
+          <div class="null-item">
+            <span class="null-var-name">score (Calificaciones)</span>
+            <div class="null-reason">Filas eliminadas para no inventar notas de exámenes.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Columna 2: Control de Fugas Simplicado -->
+    <div class="section-card" style="border-left-color: #C62828;">
+      <div>
+        <div class="card-head-title" style="color: #C62828;">
+          <i class="fas fa-user-shield"></i>
+          <h3>Eliminación de Fugas (Anti-Leakage)</h3>
+        </div>
+
+        <div class="leakage-warning-box">
+          <div class="leakage-title">
+            <i class="fas fa-exclamation-triangle"></i>
+            <span>date_unregistration e id_student</span>
+          </div>
+          <p class="leakage-desc">
+            Se eliminaron para evitar que el modelo haga "trampa" usando datos del futuro que no existen al predecir.
+          </p>
+        </div>
+      </div>
+
+      <div style="background: rgba(30, 77, 79, 0.06); border-radius: 12px; padding: 18px; font-size: 15px; color: var(--accent-emerald); font-weight: 700;">
+        <i class="fas fa-check-circle" style="color: var(--accent-gold); margin-right: 8px; font-size: 18px;"></i>
+        Garantiza predicciones 100% reales en tiempo directo.
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Banner Navegación -->
+  <div class="footer-nav-banner">
+    <span style="font-size:14.5px;font-weight:700;">Parte 1: Limpieza Inicial y Fugas</span>
+    <span style="font-size:13.5px;opacity:0.9;">Siguiente: 6.1 Ingeniería de Características y Semanas ➔</span>
+  </div>
+</div>
+
+</body>
+</html>

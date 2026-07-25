@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Diapositiva 6.2 - Codificación y Balanceo SMOTE</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.2.0/css/all.min.css" rel="stylesheet">
+<style>
+:root {
+  --bg-gradient: linear-gradient(135deg, #F8F9FA 0%, #F1F3F5 100%);
+  --accent-emerald: #1E4D4F;
+  --accent-emerald-soft: rgba(30, 77, 79, 0.08);
+  --accent-gold: #D4AF37;
+  --card-bg: #FFFFFF;
+  --text-primary: #1F2937;
+  --text-secondary: #4B5563;
+  --border-color: #E5E7EB;
+  --shadow-card: 0 12px 30px -5px rgba(0, 0, 0, 0.06), 0 8px 12px -6px rgba(0, 0, 0, 0.02);
+  --font-display: 'Montserrat', sans-serif;
+  --font-body: 'Inter', sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1280px; height: 720px; overflow: hidden; background: var(--bg-gradient); font-family: var(--font-body); }
+
+.slide-canvas {
+  width: 1280px;
+  height: 720px;
+  display: flex;
+  flex-direction: column;
+  padding: 38px 54px 32px;
+  justify-content: space-between;
+}
+
+/* Header Ampliado */
+.header-container {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  border-left: 6px solid var(--accent-emerald);
+  padding-left: 22px;
+  flex-shrink: 0;
+}
+.header-meta {
+  font-size: 13.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: var(--accent-gold);
+}
+.header-main-title {
+  font-family: var(--font-display);
+  font-size: 35px;
+  font-weight: 900;
+  color: var(--accent-emerald);
+  line-height: 1.15;
+}
+
+/* Layout 2 Columnas */
+.grid-2col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  margin-top: 16px;
+  flex: 1;
+  align-items: stretch;
+}
+
+.section-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  padding: 24px 26px;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+  overflow: hidden;
+}
+
+.section-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 5px;
+  background: var(--accent-emerald);
+}
+
+.card-head-title {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--accent-emerald);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-bottom: 1px solid #F3F4F6;
+  padding-bottom: 12px;
+  margin-bottom: 14px;
+}
+
+.enc-compare-box {
+  background: #F9FAFB;
+  border: 1px solid #E5E7EB;
+  border-radius: 12px;
+  padding: 14px 16px;
+  margin-bottom: 10px;
+}
+
+.enc-compare-box strong {
+  color: var(--accent-emerald);
+  font-size: 15px;
+  display: block;
+  margin-bottom: 3px;
+}
+
+.enc-compare-box p {
+  font-size: 13.5px;
+  color: var(--text-secondary);
+  line-height: 1.4;
+  font-weight: 500;
+}
+
+.stat-p-value {
+  background: rgba(30, 77, 79, 0.06);
+  border-left: 5px solid var(--accent-gold);
+  border-radius: 10px;
+  padding: 12px 14px;
+  font-size: 13px;
+  color: var(--accent-emerald);
+  line-height: 1.4;
+}
+
+.stat-p-value strong {
+  color: var(--accent-emerald);
+}
+
+/* SMOTE Box */
+.smote-why-box {
+  background: #FFFDE7;
+  border: 1px solid #FFF59D;
+  border-left: 6px solid var(--accent-gold);
+  border-radius: 14px;
+  padding: 18px;
+  margin-bottom: 12px;
+}
+
+.smote-why-title {
+  font-family: var(--font-display);
+  font-size: 17px;
+  font-weight: 800;
+  color: #856404;
+  margin-bottom: 6px;
+}
+
+.smote-why-p {
+  font-size: 14px;
+  color: #856404;
+  line-height: 1.45;
+  font-weight: 500;
+}
+
+/* Banner Verde de Resultado Final Exacto a la Imagen del Usuario */
+.master-dataset-banner {
+  background: var(--accent-emerald);
+  color: #FFFFFF;
+  border-radius: 12px;
+  padding: 14px 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 16px;
+  box-shadow: 0 4px 14px rgba(30, 77, 79, 0.25);
+  flex-shrink: 0;
+}
+
+.master-stat-group {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.master-stat-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.master-stat-item i {
+  color: var(--accent-gold);
+  font-size: 18px;
+}
+
+.master-stat-num {
+  font-family: var(--font-display);
+  font-size: 19px;
+  font-weight: 900;
+}
+
+.master-stat-lbl {
+  font-size: 12px;
+  opacity: 0.9;
+}
+
+.master-divider {
+  width: 1px;
+  height: 28px;
+  background: rgba(255, 255, 255, 0.25);
+}
+
+.master-desc-text {
+  font-size: 12.5px;
+  opacity: 0.95;
+  line-height: 1.35;
+  max-width: 580px;
+}
+</style>
+</head>
+<body>
+
+<div class="slide-canvas">
+  <!-- Header -->
+  <div class="header-container">
+    <span class="header-meta">ICTLE 2026 • PARTE 3 DE 3</span>
+    <h1 class="header-main">Codificación y Balanceo con SMOTE</h1>
+  </div>
+
+  <!-- Layout Principal -->
+  <div class="grid-2col">
+    
+    <!-- Columna 1: Codificacion Ordinal vs One-Hot (RQ2) -->
+    <div class="section-card">
+      <div>
+        <div class="card-head-title">
+          <i class="fas fa-tags"></i>
+          <h3>Codificación de Variables (RQ2)</h3>
+        </div>
+
+        <div class="enc-compare-box">
+          <strong>Codificación Ordinal (Con Orden)</strong>
+          <p>Preserva la jerarquía en educación, edad y nivel socioeconómico.</p>
+        </div>
+
+        <div class="enc-compare-box" style="background:#FFF;">
+          <strong>Codificación One-Hot (Sin Orden)</strong>
+          <p>Para variables nominales desordenadas como sexo o región.</p>
+        </div>
+
+        <div class="stat-p-value">
+          <i class="fas fa-chart-line" style="color:var(--accent-gold);margin-right:6px;font-size:16px;"></i>
+          <strong>Significancia Estadística (p &lt; 0.01):</strong> Existe más de un <strong>99% de certeza</strong> de que la mejora de la codificación ordinal no fue por azar o casualidad.
+        </div>
+      </div>
+    </div>
+
+    <!-- Columna 2: SMOTE -->
+    <div class="section-card" style="border-left-color: var(--accent-gold);">
+      <div>
+        <div class="card-head-title" style="color: #856404;">
+          <i class="fas fa-balance-scale"></i>
+          <h3>¿Por qué se Aplicó SMOTE?</h3>
+        </div>
+
+        <div class="smote-why-box">
+          <div class="smote-why-title">Solución al Desbalance de Clases en Educación</div>
+          <p class="smote-why-p">
+            En la realidad existen más alumnos que aprueban (59.8%) que los que abandonan (40.2%). Sin balanceo, el algoritmo tendería a inclinarse por la mayoría. <strong>SMOTE genera ejemplos sintéticos</strong> de la clase minoritaria para obligar al modelo a aprender patrones de riesgo.
+          </p>
+        </div>
+
+        <div style="background:#F9FAFB;border:1px solid #E5E7EB;border-radius:12px;padding:14px;font-size:13.5px;color:var(--text-primary);font-weight:600;line-height:1.45;">
+          <i class="fas fa-shield-alt" style="color:var(--accent-emerald);margin-right:8px;font-size:18px;"></i>
+          <strong>Aislamiento Estricto:</strong> SMOTE se aplicó <em>únicamente en el grupo de entrenamiento</em> tras el split 80/20.
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Banner Verde de Resultado Final Exacto a la Imagen del Usuario -->
+  <div class="master-dataset-banner">
+    <div class="master-stat-group">
+      <div class="master-stat-item">
+        <i class="fas fa-th"></i>
+        <div>
+          <div class="master-stat-num">25,745</div>
+          <div class="master-stat-lbl">registros finales</div>
+        </div>
+      </div>
+      <div class="master-divider"></div>
+      <div class="master-stat-item">
+        <i class="fas fa-columns"></i>
+        <div>
+          <div class="master-stat-num">45</div>
+          <div class="master-stat-lbl">columnas numéricas</div>
+        </div>
+      </div>
+      <div class="master-divider"></div>
+      <div class="master-stat-item">
+        <i class="fas fa-check-circle"></i>
+        <div>
+          <div class="master-stat-num">0</div>
+          <div class="master-stat-lbl">valores nulos</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="master-desc-text">
+      <strong>Dataset listo para modelado:</strong> integración de señales conductuales VLE, académicas y sociodemográficas en un único conjunto numérico, limpio y sin fugas de datos.
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

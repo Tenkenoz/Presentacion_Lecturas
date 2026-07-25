@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Diapositiva 11 - Conclusiones y Trabajo Futuro</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.2.0/css/all.min.css" rel="stylesheet">
+<style>
+:root {
+  --bg-gradient: linear-gradient(135deg, #F8F9FA 0%, #F1F3F5 100%);
+  --accent-emerald: #1E4D4F;
+  --accent-emerald-soft: rgba(30, 77, 79, 0.08);
+  --accent-gold: #D4AF37;
+  --card-bg: #FFFFFF;
+  --text-primary: #1F2937;
+  --text-secondary: #4B5563;
+  --border-color: #E5E7EB;
+  --shadow-card: 0 12px 30px -5px rgba(0, 0, 0, 0.06), 0 8px 12px -6px rgba(0, 0, 0, 0.02);
+  --font-display: 'Montserrat', sans-serif;
+  --font-body: 'Inter', sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1280px; height: 720px; overflow: hidden; background: var(--bg-gradient); font-family: var(--font-body); }
+
+.slide-canvas {
+  width: 1280px;
+  height: 720px;
+  display: flex;
+  flex-direction: column;
+  padding: 44px 60px 42px;
+  justify-content: space-between;
+}
+
+/* Header Ampliado */
+.header-container {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  border-left: 6px solid var(--accent-emerald);
+  padding-left: 22px;
+  flex-shrink: 0;
+}
+.header-meta {
+  font-size: 13.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: var(--accent-gold);
+}
+.header-main-title {
+  font-family: var(--font-display);
+  font-size: 36px;
+  font-weight: 900;
+  color: var(--accent-emerald);
+  line-height: 1.15;
+}
+
+/* Grid de 2 Columnas Maximizadas al 100% de Alto y Ancho */
+.main-grid {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: 26px;
+  margin-top: 22px;
+  flex: 1;
+  align-items: stretch;
+}
+
+/* Columna Izquierda: Conclusiones Narrativas Explicadas */
+.concl-column-left {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  justify-content: space-between;
+}
+
+.concl-narrative-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  padding: 24px 28px;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  flex: 1;
+}
+
+.concl-narrative-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 5px;
+  height: 100%;
+  background: var(--accent-emerald);
+}
+
+.concl-card-title {
+  font-family: var(--font-display);
+  font-size: 19px;
+  font-weight: 800;
+  color: var(--accent-emerald);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.concl-card-title i {
+  color: var(--accent-emerald);
+  font-size: 20px;
+}
+
+.concl-card-desc {
+  font-size: 15px;
+  color: var(--text-secondary);
+  line-height: 1.5;
+  font-weight: 500;
+}
+
+.concl-card-desc strong {
+  color: var(--accent-emerald);
+}
+
+/* Columna Derecha: Trabajo Futuro Explicado Maximizada */
+.future-column-right {
+  display: flex;
+  flex-direction: column;
+}
+
+.future-main-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  padding: 26px 28px;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+  overflow: hidden;
+  height: 100%;
+}
+
+.future-main-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 5px;
+  height: 100%;
+  background: var(--accent-gold);
+}
+
+.future-head-title {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--accent-emerald);
+  border-bottom: 1px solid #F3F4F6;
+  padding-bottom: 12px;
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.future-items-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  flex: 1;
+  justify-content: space-around;
+}
+
+.future-box-item {
+  background: #F9FAFB;
+  border: 1px solid #E5E7EB;
+  border-left: 4px solid var(--accent-emerald);
+  border-radius: 12px;
+  padding: 14px 18px;
+}
+
+.future-box-item.gold-highlight {
+  background: #FFFDF7;
+  border-left-color: var(--accent-gold);
+}
+
+.future-box-title {
+  font-family: var(--font-display);
+  font-size: 15.5px;
+  font-weight: 800;
+  color: var(--accent-emerald);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.future-box-desc {
+  font-size: 14px;
+  color: var(--text-secondary);
+  margin-top: 4px;
+  line-height: 1.45;
+  font-weight: 500;
+}
+</style>
+</head>
+<body>
+
+<div class="slide-canvas">
+  <!-- Header -->
+  <div class="header-container">
+    <span class="header-meta">ICTLE 2026 • SÃO PAULO</span>
+    <h1 class="header-main">Conclusiones y Trabajo Futuro</h1>
+  </div>
+
+  <!-- Layout Principal Maximizada al 100% de la Pantalla -->
+  <div class="main-grid">
+    
+    <!-- Columna 1: Las 3 Conclusiones Reales y Explicadas del Proyecto -->
+    <div class="concl-column-left">
+      
+      <!-- Conclusión 1 -->
+      <div class="concl-narrative-card">
+        <div>
+          <div class="concl-card-title">
+            <i class="fas fa-bullseye"></i>
+            <span>1. Alta Capacidad Preventiva (Recall 95.6%)</span>
+          </div>
+          <p class="concl-card-desc">
+            El modelo demostró que es posible <strong>identificar con alta precisión a la inmensa mayoría de estudiantes en riesgo</strong> antes de que abandonen la materia.
+          </p>
+        </div>
+      </div>
+
+      <!-- Conclusión 2 -->
+      <div class="concl-narrative-card">
+        <div>
+          <div class="concl-card-title">
+            <i class="fas fa-code-branch"></i>
+            <span>2. Importancia de la Codificación Ordinal</span>
+          </div>
+          <p class="concl-card-desc">
+            Respetar el orden natural de las variables categóricas superó al método tradicional (One-Hot), demostrando que <strong>preservar la jerarquía mejora la detección</strong>.
+          </p>
+        </div>
+      </div>
+
+      <!-- Conclusión 3 -->
+      <div class="concl-narrative-card" style="border-left-color: var(--accent-gold);">
+        <div>
+          <div class="concl-card-title" style="color:#B78103;">
+            <i class="fas fa-clock" style="color:#B78103;"></i>
+            <span>3. Semana 8: Ventana Óptima de Intervención</span>
+          </div>
+          <p class="concl-card-desc">
+            La Semana 8 representa el <strong>punto perfecto de equilibrio</strong>: permite a la universidad intervenir a tiempo antes de los exámenes parciales sin esperar al final del curso.
+          </p>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Columna 2: Trabajo Futuro Detallado Maximizada -->
+    <div class="future-column-right">
+      <div class="future-main-card">
+        <div>
+          <div class="future-head-title">
+            <i class="fas fa-rocket" style="color:var(--accent-gold);"></i>
+            <span>Líneas de Trabajo Futuro</span>
+          </div>
+
+          <div class="future-items-stack">
+            
+            <!-- Perfilamiento de Estudiantes -->
+            <div class="future-box-item gold-highlight">
+              <div class="future-box-title" style="color:#B78103;">
+                <i class="fas fa-user-tag"></i>
+                <span>Perfilamiento Automático de Estudiantes</span>
+              </div>
+              <div class="future-box-desc">
+                Agrupar a los alumnos según su conducta digital para personalizar las tutorías a la medida de cada necesidad.
+              </div>
+            </div>
+
+            <!-- Explicabilidad -->
+            <div class="future-box-item">
+              <div class="future-box-title">
+                <i class="fas fa-brain"></i>
+                <span>Explicabilidad Individual (SHAP / LIME)</span>
+              </div>
+              <div class="future-box-desc">
+                Mostrar a los tutores la causa exacta detrás de la alerta para cada estudiante en particular.
+              </div>
+            </div>
+
+            <!-- Piloto -->
+            <div class="future-box-item">
+              <div class="future-box-title">
+                <i class="fas fa-university"></i>
+                <span>Piloto Universitario en Tiempo Real</span>
+              </div>
+              <div class="future-box-desc">
+                Implementar el sistema de alertas escalonadas durante un semestre real de 8 a 12 semanas.
+              </div>
+            </div>
+
+            <!-- Privacidad -->
+            <div class="future-box-item">
+              <div class="future-box-title">
+                <i class="fas fa-lock"></i>
+                <span>Aprendizaje Federado y Privacidad</span>
+              </div>
+              <div class="future-box-desc">
+                Entrenar modelos institucionales protegiendo la privacidad de los datos personales.
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+</body>
+</html>

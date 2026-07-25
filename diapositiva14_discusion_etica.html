@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Diapositiva 10 - Discusión y Consideraciones Éticas</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.2.0/css/all.min.css" rel="stylesheet">
+<style>
+:root {
+  --bg-gradient: linear-gradient(135deg, #F8F9FA 0%, #F1F3F5 100%);
+  --accent-emerald: #1E4D4F;
+  --accent-emerald-soft: rgba(30, 77, 79, 0.08);
+  --accent-gold: #D4AF37;
+  --card-bg: #FFFFFF;
+  --text-primary: #1F2937;
+  --text-secondary: #4B5563;
+  --border-color: #E5E7EB;
+  --shadow-card: 0 12px 30px -5px rgba(0, 0, 0, 0.06), 0 8px 12px -6px rgba(0, 0, 0, 0.02);
+  --font-display: 'Montserrat', sans-serif;
+  --font-body: 'Inter', sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1280px; height: 720px; overflow: hidden; background: var(--bg-gradient); font-family: var(--font-body); }
+
+.slide-canvas {
+  width: 1280px;
+  height: 720px;
+  display: flex;
+  flex-direction: column;
+  padding: 42px 60px 40px;
+  justify-content: space-between;
+}
+
+/* Header Ampliado */
+.header-container {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  border-left: 6px solid var(--accent-emerald);
+  padding-left: 22px;
+  flex-shrink: 0;
+}
+.header-meta {
+  font-size: 13.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: var(--accent-gold);
+}
+.header-main-title {
+  font-family: var(--font-display);
+  font-size: 35px;
+  font-weight: 900;
+  color: var(--accent-emerald);
+  line-height: 1.15;
+}
+
+/* Layout Principal de 2 Columnas */
+.main-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 1.3fr;
+  gap: 26px;
+  margin-top: 20px;
+  flex: 1;
+  align-items: stretch;
+}
+
+/* Columna Izquierda: 2 Tarjetas Sinteticas + Caja Oscura */
+.left-disc-column {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  justify-content: space-between;
+}
+
+.disc-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  padding: 22px 24px;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  flex: 1;
+}
+
+.disc-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 5px;
+  height: 100%;
+  background: var(--accent-emerald);
+}
+
+.card-title-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.card-title-row i {
+  font-size: 19px;
+  color: var(--accent-emerald);
+}
+
+.card-title-row h3 {
+  font-family: var(--font-display);
+  font-size: 18.5px;
+  font-weight: 800;
+  color: var(--accent-emerald);
+}
+
+.disc-p-text {
+  font-size: 14px;
+  color: var(--text-secondary);
+  line-height: 1.45;
+  font-weight: 500;
+}
+
+/* Caja Oscura de Variables más Correlacionadas Exacta a la Imagen */
+.corr-dark-card {
+  background: var(--accent-emerald);
+  color: #FFFFFF;
+  border-radius: 14px;
+  padding: 18px 24px;
+  box-shadow: 0 4px 14px rgba(30, 77, 79, 0.25);
+  flex-shrink: 0;
+}
+
+.corr-head-lbl {
+  font-family: var(--font-display);
+  font-size: 12.5px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: #FFFFFF;
+  opacity: 0.9;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+  padding-bottom: 6px;
+  margin-bottom: 10px;
+}
+
+.corr-item-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 6px;
+}
+
+.corr-item-row:last-child {
+  margin-bottom: 0;
+}
+
+.corr-name-lbl {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.corr-val-num {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 900;
+  color: var(--accent-gold);
+}
+
+/* Columna Derecha: 5 Variables Determinantes Sinteticas */
+.right-disc-column {
+  display: flex;
+  flex-direction: column;
+}
+
+.impact-vars-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  padding: 24px 26px;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+  overflow: hidden;
+  height: 100%;
+}
+
+.impact-vars-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 5px;
+  height: 100%;
+  background: var(--accent-emerald);
+}
+
+.vars-list-compact {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 1;
+  justify-content: space-around;
+}
+
+.top-var-row {
+  background: #F9FAFB;
+  border: 1px solid #E5E7EB;
+  border-left: 4px solid var(--accent-emerald);
+  border-radius: 10px;
+  padding: 10px 14px;
+}
+
+.top-var-name {
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--accent-emerald);
+}
+
+.top-var-desc {
+  font-size: 13.5px;
+  color: var(--text-secondary);
+  margin-top: 3px;
+  line-height: 1.35;
+  font-weight: 500;
+}
+</style>
+</head>
+<body>
+
+<div class="slide-canvas">
+  <!-- Header -->
+  <div class="header-container">
+    <span class="header-meta">ICTLE 2026 • SÃO PAULO</span>
+    <h1 class="header-main">Discusión y Consideraciones Éticas</h1>
+  </div>
+
+  <!-- Layout Principal de 2 Columnas Llenando 100% de la Pantalla -->
+  <div class="main-grid">
+    
+    <!-- Columna 1: 2 Tarjetas Sintéticas Ampliadas + Caja Oscura -->
+    <div class="left-disc-column">
+      
+      <!-- Señales Conductuales vs Estáticas -->
+      <div class="disc-card">
+        <div class="card-title-row">
+          <i class="fas fa-chart-line"></i>
+          <h3>Conducta Digital vs. Datos Estáticos</h3>
+        </div>
+        <p class="disc-p-text">
+          La interacción diaria en el aula virtual detecta la desconexión semanas antes que el historial académico o los datos sociodemográficos.
+        </p>
+      </div>
+
+      <!-- Enfoque Humano (Priorización del Recall) -->
+      <div class="disc-card">
+        <div class="card-title-row">
+          <i class="fas fa-heart"></i>
+          <h3>Enfoque Humano (Recall Alto)</h3>
+        </div>
+        <p class="disc-p-text">
+          Es preferible ofrecer apoyo preventivo a quien no lo necesitaba, que dejar desatendido a un alumno en riesgo real de deserción.
+        </p>
+      </div>
+
+      <!-- Caja Oscura de Variables más Correlacionadas con el Éxito (Exacta a la Imagen) -->
+      <div class="corr-dark-card">
+        <div class="corr-head-lbl">Variables más Correlacionadas</div>
+        
+        <div class="corr-item-row">
+          <span class="corr-name-lbl">Weighted Score (Éxito)</span>
+          <span class="corr-val-num">0.608</span>
+        </div>
+
+        <div class="corr-item-row">
+          <span class="corr-name-lbl">Total Clicks (Interacción)</span>
+          <span class="corr-val-num">0.372</span>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Columna 2: 5 Variables Determinantes Sintéticas -->
+    <div class="right-disc-column">
+      
+      <!-- Factores que más Afectan la Deserción -->
+      <div class="impact-vars-card">
+        <div class="card-title-row" style="border-bottom:1px solid #F3F4F6;padding-bottom:12px;margin-bottom:14px;">
+          <i class="fas fa-exclamation-circle"></i>
+          <h3>Factores Determinantes de Deserción</h3>
+        </div>
+
+        <div class="vars-list-compact">
+          <div class="top-var-row">
+            <span class="top-var-name">1. early_ratio (Compromiso Inicial)</span>
+            <div class="top-var-desc">Poca actividad en las semanas 1-4 es la señal #1 de peligro.</div>
+          </div>
+
+          <div class="top-var-row">
+            <span class="top-var-name">2. below_avg_score (Rezago de Grupo)</span>
+            <div class="top-var-desc">Quedarse bajo el promedio del curso acelera la desmotivación.</div>
+          </div>
+
+          <div class="top-var-row">
+            <span class="top-var-name">3. num_evaluaciones (Falta de Entregas)</span>
+            <div class="top-var-desc">Dejar de enviar tareas evidencia la pérdida de ritmo de estudio.</div>
+          </div>
+
+          <div class="top-var-row">
+            <span class="top-var-name">4. max_inactive_gap (Inactividad)</span>
+            <div class="top-var-desc">Lapsos largos sin ingresar al campus elevan el riesgo de abandono.</div>
+          </div>
+
+          <div class="top-var-row">
+            <span class="top-var-name">5. last_assessment_score (Última Nota)</span>
+            <div class="top-var-desc">Una caída repentina en la última prueba anticipa la baja.</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+</div>
+
+</body>
+</html>
